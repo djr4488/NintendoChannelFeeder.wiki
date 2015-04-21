@@ -1,13 +1,13 @@
 # Logs and my thoughts
 
 ### Thoughts
-The Wii, even if it fails tries continuously in the background to get these channels files once every 30 minutes.  But one thing I noticed is the News channel accepts the old files and shows them being 15,000(nearly 16,000) hours old.  Even though the System Date/Time was set to 6/21/2013, the Wii was still asking for Apr. 2015 dates on if-modified-since.  See below -
-
-**Forecast channel request - header:if-modified-since, value:Sun, 12 Apr 2015 04:16:00 GMT**
-
-What this tells me, the Wii seemingly knows the last time it checked for these files and doesn't strictly use the User System Date.  Is it getting the time from some server?  I don't think so actually, but rather it appears to increment the time(at least for the forecast channel on it's own).  Note the News, kept checking from the last time I ran the News channel -
+The Wii, even if it fails, tries continuously in the background to get these channels files once every 30 minutes.  But one thing I noticed is the News channel accepts the old files and shows them being 15,000(nearly 16,000) hours old.  Even though the System Date/Time was set to 6/21/2013, the Wii was still asking for Apr. 2015 dates on if-modified-since.  See below and it checks based on the last time I ran the channel itself -
 
 **News channel request - header:if-modified-since, value:Wed, 08 Apr 2015 15:44:00 GMT**
+
+What this tells me, the Wii seemingly knows the last time it checked for these files and doesn't strictly use the User System Date.  Is it getting the time from some server?  I don't think so actually, but rather it appears to increment the time(at least for the forecast channel on it's own).  As you can see below, the last time I ran the channel was on 08 Apr 2015 as well(well with the system date set as 21 Jun 2013 -
+
+**Forecast channel request - header:if-modified-since, value:Sun, 12 Apr 2015 04:16:00 GMT**
 
 ### forecast.bin logs
 ```
